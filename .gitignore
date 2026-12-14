@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+# written by the launchers on your machine
+/logs/
+/cluster/
+# written by the runs inside csp/ (datasets are ignored by csp/.gitignore)
+/csp/results/
+/csp/logs/

@@ -387,7 +387,7 @@ def compute_representations(model, test_dataset, config, device):
                          for attr, obj in test_dataset.pairs]).to(device)
 
     test_pairs = np.array_split(
-        pairs, len(pairs) // config.text_encoder_batch_size
+        pairs, max(1, len(pairs) // config.text_encoder_batch_size)  # [patch] avoid 0 chunks on small vocabularies
     )
 
     rep = torch.Tensor().to(device).type(model.dtype)
@@ -433,8 +433,8 @@ def clip_baseline(model, test_dataset, config, device):
         prompts, context_length=config.context_length)
     test_batch_tokens = np.array_split(
         tokenized_prompts,
-        len(tokenized_prompts) //
-        config.text_encoder_batch_size)
+        max(1, len(tokenized_prompts) //
+        config.text_encoder_batch_size))  # [patch] avoid 0 chunks on small vocabularies
     rep = torch.Tensor().to(device).type(model.dtype)
     with torch.no_grad():
         for batch_tokens in test_batch_tokens:
@@ -683,8 +683,10 @@ if __name__ == "__main__":
     config = parser.parse_args()
 
     # set the seed value
-    device = "cuda:0" if torch.cuda.is_available() else "cpu"
+    # [patch] device can be chosen with CSP_DEVICE (e.g. mps on Apple GPUs); default as before
+    device = os.environ.get("CSP_DEVICE") or ("cuda:0" if torch.cuda.is_available() else "cpu")
     print("evaluation details")
+    print(f"device: {device}")
     print("----")
     print(f"dataset: {config.dataset}")
     print(f"experiment name: {config.experiment_name}")
@@ -837,6 +839,22 @@ if __name__ == "__main__":
 
     if best_th is not None:
         results['best_threshold'] = best_th
+
+    if config.experiment_name == 'clip':
+        # [patch] the original only printed CLIP baseline numbers; also save them
+        os.makedirs(os.path.join(DIR_PATH, 'results'), exist_ok=True)
+        setting = 'open' if config.open_world else 'closed'
+        if os.path.isfile(config.clip_model):
+            model_tag = os.path.splitext(os.path.basename(config.clip_model))[0]
+        else:
+            model_tag = config.clip_model.replace('/', '-')  # ViT-L/14 -> ViT-L-14
+        # a fixed --threshold (not the one searched on validation) gets its own file
+        suffix = f'_th{config.threshold:.4f}' if (config.open_world and config.threshold is not None) else ''
+        result_path = os.path.join(
+            DIR_PATH, 'results', f'clip_{model_tag}_{config.dataset}_{setting}{suffix}.json')
+        with open(result_path, 'w+') as fp:
+            json.dump(results, fp, default=float)
+        print(f'results saved to {result_path}')
 
     if config.experiment_name != 'clip':
         if config.open_world:

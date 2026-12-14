@@ -35,8 +35,8 @@ world costs most where the number of candidate pairs is largest.
 \section{Task and setup}
 Compositional zero-shot learning (CZSL) assigns an image to an attribute-object pair, such as
 \emph{sliced apple}, where some test pairs never appear in training \citep{misra2017redwine}. In
-the \emph{closed world} the candidate pairs are those occurring in the dataset splits; in the
-\emph{open world} \citep{mancini2021compcos} they are all attribute-object combinations.
+the \emph{closed world} the candidates at test time are the training pairs plus the test pairs;
+in the \emph{open world} \citep{mancini2021compcos} they are all attribute-object combinations.
 
 The baseline is CLIP \citep{radford2021clip} without any training: each pair becomes the prompt
 ``a photo of \{attribute\} \{object\}'', and each image is assigned the pair whose text
@@ -57,9 +57,10 @@ Table~\ref{tab:data} lists the datasets: MIT-States \citep{isola2015mitstates} a
 Metrics follow the standard protocol \citep{purushwalkam2019tmn}: a calibration bias added to
 the scores of unseen pairs is swept, giving the best seen accuracy (S), the best unseen accuracy
 (U), the best harmonic mean (HM) and the area under the seen-unseen accuracy curve (AUC), all in
-\% on the test split. In the open world, a pair is discarded when its feasibility score falls
-below a threshold \citep{mancini2021compcos}; the score compares GloVe embeddings
-\citep{pennington2014glove} of the pair's attribute and object with those seen in training. The
+\% on the test split. In the open world, pairs not seen in training are removed when their
+feasibility score falls below a threshold \citep{mancini2021compcos}: the score is high when, in
+GloVe space \citep{pennington2014glove}, the pair's object is close to objects seen with the same
+attribute in training and its attribute to attributes seen with the same object. The
 CSP authors list the thresholds they used: 0.4069 (MIT-States), 0.5299 (UT-Zappos) and 0.4994
 (C-GQA). Without a given threshold, the CSP code takes the best of 50 values on the validation
 split; for MIT-States and UT-Zappos this search returns the listed values to within
@@ -67,8 +68,8 @@ $3\times10^{-6}$, for C-GQA it returns 0.5553 (Section~\ref{sec:threshold}).
 
 \section{Results}
 Table~\ref{tab:main} compares our runs with Table~2 of \citet{nayak2023csp}, using the
-thresholds listed by the CSP authors in the open world. All 24 numbers are within 0.53 points
-of the paper; the largest difference is seen accuracy on MIT-States in the open world.
+thresholds listed by the CSP authors in the open world. All 24 numbers are within 0.6 points
+of the paper; the largest difference, 0.53 points, is seen accuracy on MIT-States in the open world.
 
 \begin{table}[ht]
 \centering\small
@@ -118,7 +119,7 @@ Val.\ AUC is measured on the validation split, the other columns on the test spl
 \section{Observations}
 \begin{itemize}
 \item \textbf{The reproduction holds.} With the paper's code, data, prompts, protocol and
-thresholds, all 24 numbers agree with the paper to within 0.53 points.
+thresholds, all 24 numbers agree with the paper to within 0.6 points (largest difference 0.53).
 \item \textbf{On C-GQA, the threshold chosen on validation does not transfer to test.} The
 search prefers 0.5553 (validation AUC 0.35 against 0.29), which discards more candidate pairs
 and lowers test AUC from 0.25 to 0.19. Open-world results on large vocabularies are therefore
@@ -147,14 +148,15 @@ Python's up-to-date certificate store, still verifying it.
 All runs used the DISI cluster (partition \cmd{edu-thesis}), PyTorch 2.5.1 with CUDA 12.4,
 Python 3.10.22 and the official OpenAI CLIP weights in half precision, as in the original code.
 MIT-States, UT-Zappos and C-GQA closed world ran on an NVIDIA A30 (24\,GB), C-GQA open world on an
-NVIDIA L40S (46\,GB). Wall times were 39\,min for the setup (environment, weights, datasets,
+NVIDIA L40S (48\,GB). Wall times were 39\,min for the setup (environment, weights, datasets,
 GloVe, feasibility scores), 1\,h\,01\,min for MIT-States (closed, open and ViT-B/32), 21\,min for
 UT-Zappos (download included), 7\,min for C-GQA closed world, and 4\,h\,37\,min for C-GQA open
-world, with 200\,GB of RAM requested: its threshold search scores 7,280 validation images against
-278,362 pairs fifty times. The C-GQA run at the listed threshold took 13\,min. On this cluster, jobs are accepted only with an explicit account, QoS
+world, with 200\,GB of RAM requested: its threshold search re-evaluates the 7,280 validation images over
+278,362 pairs at each of 50 thresholds. The C-GQA run at the listed threshold took 13\,min. On this cluster, jobs are accepted only with an explicit account, QoS
 and GPU request (\cmd{-A massimiliano.mancini.tesi -{}-qos=gputhesis -N 1 -n 1 -{}-gres=gpu:1}).
-Every command and its numbers are logged in \cmd{logs/RUNLOG.md}, with one JSON file per run in
-\cmd{results/}.
+Code, scripts, every command with its numbers (\cmd{results/logs/RUNLOG.md}) and one JSON file per
+run (\cmd{results/}) are in the repository
+\href{https://github.com/Sam-Chhabra/czsl-clip-baseline}{github.com/Sam-Chhabra/czsl-clip-baseline}.
 
 \section{Next steps}
 \begin{enumerate}

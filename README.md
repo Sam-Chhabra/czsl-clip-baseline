@@ -5,7 +5,8 @@ Prof. Massimiliano Mancini.
 
 CLIP ViT-L/14, used zero-shot through the [CSP](https://github.com/BatsResearch/csp) codebase
 (Nayak et al., ICLR 2023), on MIT-States, UT-Zappos and C-GQA, in the closed and the open world.
-All six settings reproduce the CLIP numbers in Table 2 of the CSP paper to within 0.53 points.
+All six settings reproduce the CLIP numbers in Table 2 of the CSP paper to within 0.6 points
+(largest difference 0.53).
 
 Report: [report/Chhabra_CZSL_CLIP_baseline_report.pdf](report/Chhabra_CZSL_CLIP_baseline_report.pdf)
 

@@ -34,9 +34,9 @@ world costs most where the number of candidate pairs is largest.
 
 \section{Task and setup}
 Compositional zero-shot learning (CZSL) assigns an image to an attribute-object pair, such as
-\emph{sliced apple}, where some test pairs never appear in training. In the \emph{closed world}
-the candidate pairs are those occurring in the dataset splits; in the \emph{open world} they
-are all attribute-object combinations.
+\emph{sliced apple}, where some test pairs never appear in training \citep{misra2017redwine}. In
+the \emph{closed world} the candidate pairs are those occurring in the dataset splits; in the
+\emph{open world} \citep{mancini2021compcos} they are all attribute-object combinations.
 
 The baseline is CLIP \citep{radford2021clip} without any training: each pair becomes the prompt
 ``a photo of \{attribute\} \{object\}'', and each image is assigned the pair whose text
@@ -164,8 +164,11 @@ Every command and its numbers are logged in \cmd{logs/RUNLOG.md}, with one JSON 
   C-GQA, where open-world AUC keeps 18\% of its closed-world value and the threshold chosen on
   validation does not transfer to test. FLM \citep{kim2025flm} already
   estimates feasibility with a language model, so a new method would be measured against it.
+  \citet{saini2024ovczsl} make generalisation harder still, testing on attributes and objects
+  never seen in training.
   \item \emph{Compositions beyond still images.} The CZSL part of the ICCV 2023 tutorial
-  \citep{mancini2023tutorial} lists video (actions with adverbs) and 3D data among its application opportunities;
+  \citep{mancini2023tutorial} lists video (actions with adverbs) and 3D data among its application
+  opportunities, and \citet{li2024c2c} built a benchmark of unseen verb-object actions in video;
   the CLIP baseline set up here is the natural starting point.
   \end{itemize}
 \item Optionally, train CSP's soft prompts on the same setup, as the learned baseline the thesis

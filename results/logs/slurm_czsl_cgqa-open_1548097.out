@@ -1,0 +1,96 @@
+run job 1548097 (cgqa, open) on edu02, started Sun Dec 13 08:24:13 PM CET 2026
+GPU 0: NVIDIA L40S (UUID: GPU-c100e9c6-d73c-2b25-ccbe-b114a4641162)
+GPU: 0
+
+================ cgqa | open world | ViT-L/14 | 20:25 ================
+GPU: 0
+>>> python -u evaluate.py --dataset cgqa --clip_model ViT-L/14 --experiment_name clip --context_length 16 --text_encoder_batch_size 36 --eval_batch_size 64 --open_world
+evaluation details
+device: cuda:0
+----
+dataset: cgqa
+experiment name: clip
+loading validation dataset
+/home/samrathsingh.chhabra/tirocinio-czsl/csp/datasets/composition_dataset.py:144: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(self.root + '/metadata_{}.t7'.format(self.split))
+# train pairs: 5592 | # val pairs: 2292 | # test pairs: 1811
+# train images: 26920 | # val images: 7280 | # test images: 5098
+loading test dataset
+# train pairs: 5592 | # val pairs: 2292 | # test pairs: 1811
+# train images: 26920 | # val images: 7280 | # test images: 5098
+evaluating on the validation set
+Evaluating with validation pairs
+/home/samrathsingh.chhabra/tirocinio-czsl/csp/evaluate.py:741: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  unseen_scores = torch.load(
+Testing:   0%|          | 0/114 [00:00<?, ?it/s]Testing:   1%|          | 1/114 [00:04<09:08,  4.85s/it]Testing:   2%|▏         | 2/114 [00:05<04:12,  2.25s/it]Testing:   3%|▎         | 3/114 [00:05<02:36,  1.41s/it]Testing:   4%|▎         | 4/114 [00:06<01:51,  1.01s/it]Testing:   4%|▍         | 5/114 [00:06<01:26,  1.26it/s]Testing:   5%|▌         | 6/114 [00:06<01:12,  1.49it/s]Testing:   6%|▌         | 7/114 [00:07<01:03,  1.68it/s]Testing:   7%|▋         | 8/114 [00:07<00:57,  1.83it/s]Testing:   8%|▊         | 9/114 [00:08<00:53,  1.97it/s]Testing:   9%|▉         | 10/114 [00:08<00:51,  2.02it/s]Testing:  10%|▉         | 11/114 [00:09<00:48,  2.12it/s]Testing:  11%|█         | 12/114 [00:09<00:47,  2.16it/s]Testing:  11%|█▏        | 13/114 [00:10<00:45,  2.20it/s]Testing:  12%|█▏        | 14/114 [00:10<00:44,  2.25it/s]Testing:  13%|█▎        | 15/114 [00:10<00:43,  2.26it/s]Testing:  14%|█▍        | 16/114 [00:11<00:42,  2.28it/s]Testing:  15%|█▍        | 17/114 [00:11<00:43,  2.24it/s]Testing:  16%|█▌        | 18/114 [00:12<00:43,  2.20it/s]Testing:  17%|█▋        | 19/114 [00:12<00:42,  2.24it/s]Testing:  18%|█▊        | 20/114 [00:13<00:41,  2.24it/s]Testing:  18%|█▊        | 21/114 [00:13<00:41,  2.25it/s]Testing:  19%|█▉        | 22/114 [00:14<00:41,  2.20it/s]Testing:  20%|██        | 23/114 [00:14<00:41,  2.17it/s]Testing:  21%|██        | 24/114 [00:14<00:41,  2.15it/s]Testing:  22%|██▏       | 25/114 [00:15<00:41,  2.13it/s]Testing:  23%|██▎       | 26/114 [00:15<00:41,  2.13it/s]Testing:  24%|██▎       | 27/114 [00:16<00:40,  2.15it/s]Testing:  25%|██▍       | 28/114 [00:16<00:40,  2.14it/s]Testing:  25%|██▌       | 29/114 [00:17<00:39,  2.15it/s]Testing:  26%|██▋       | 30/114 [00:17<00:39,  2.13it/s]Testing:  27%|██▋       | 31/114 [00:18<00:39,  2.11it/s]Testing:  28%|██▊       | 32/114 [00:18<00:38,  2.11it/s]Testing:  29%|██▉       | 33/114 [00:19<00:38,  2.13it/s]Testing:  30%|██▉       | 34/114 [00:19<00:37,  2.12it/s]Testing:  31%|███       | 35/114 [00:20<00:38,  2.06it/s]Testing:  32%|███▏      | 36/114 [00:20<00:37,  2.07it/s]Testing:  32%|███▏      | 37/114 [00:21<00:37,  2.06it/s]Testing:  33%|███▎      | 38/114 [00:21<00:37,  2.04it/s]Testing:  34%|███▍      | 39/114 [00:22<00:36,  2.04it/s]Testing:  35%|███▌      | 40/114 [00:22<00:36,  2.05it/s]Testing:  36%|███▌      | 41/114 [00:23<00:36,  2.02it/s]Testing:  37%|███▋      | 42/114 [00:23<00:35,  2.02it/s]Testing:  38%|███▊      | 43/114 [00:24<00:35,  1.98it/s]Testing:  39%|███▊      | 44/114 [00:24<00:35,  1.98it/s]Testing:  39%|███▉      | 45/114 [00:25<00:34,  1.98it/s]Testing:  40%|████      | 46/114 [00:25<00:34,  1.97it/s]Testing:  41%|████      | 47/114 [00:26<00:34,  1.93it/s]Testing:  42%|████▏     | 48/114 [00:26<00:34,  1.91it/s]Testing:  43%|████▎     | 49/114 [00:27<00:33,  1.92it/s]Testing:  44%|████▍     | 50/114 [00:27<00:33,  1.93it/s]Testing:  45%|████▍     | 51/114 [00:28<00:32,  1.95it/s]Testing:  46%|████▌     | 52/114 [00:28<00:31,  1.95it/s]Testing:  46%|████▋     | 53/114 [00:29<00:31,  1.93it/s]Testing:  47%|████▋     | 54/114 [00:29<00:30,  1.94it/s]Testing:  48%|████▊     | 55/114 [00:30<00:30,  1.92it/s]Testing:  49%|████▉     | 56/114 [00:30<00:30,  1.91it/s]Testing:  50%|█████     | 57/114 [00:31<00:29,  1.90it/s]Testing:  51%|█████     | 58/114 [00:31<00:29,  1.88it/s]Testing:  52%|█████▏    | 59/114 [00:32<00:29,  1.88it/s]Testing:  53%|█████▎    | 60/114 [00:33<00:28,  1.88it/s]Testing:  54%|█████▎    | 61/114 [00:33<00:28,  1.88it/s]Testing:  54%|█████▍    | 62/114 [00:34<00:27,  1.87it/s]Testing:  55%|█████▌    | 63/114 [00:34<00:27,  1.86it/s]Testing:  56%|█████▌    | 64/114 [00:35<00:26,  1.86it/s]Testing:  57%|█████▋    | 65/114 [00:35<00:26,  1.82it/s]Testing:  58%|█████▊    | 66/114 [00:36<00:26,  1.82it/s]Testing:  59%|█████▉    | 67/114 [00:36<00:25,  1.82it/s]Testing:  60%|█████▉    | 68/114 [00:37<00:25,  1.82it/s]Testing:  61%|██████    | 69/114 [00:37<00:24,  1.82it/s]Testing:  61%|██████▏   | 70/114 [00:38<00:24,  1.82it/s]Testing:  62%|██████▏   | 71/114 [00:39<00:23,  1.80it/s]Testing:  63%|██████▎   | 72/114 [00:39<00:23,  1.75it/s]Testing:  64%|██████▍   | 73/114 [00:40<00:23,  1.73it/s]Testing:  65%|██████▍   | 74/114 [00:40<00:22,  1.74it/s]Testing:  66%|██████▌   | 75/114 [00:41<00:22,  1.74it/s]Testing:  67%|██████▋   | 76/114 [00:42<00:21,  1.75it/s]Testing:  68%|██████▊   | 77/114 [00:42<00:21,  1.76it/s]Testing:  68%|██████▊   | 78/114 [00:43<00:20,  1.76it/s]Testing:  69%|██████▉   | 79/114 [00:43<00:20,  1.73it/s]Testing:  70%|███████   | 80/114 [00:44<00:19,  1.73it/s]Testing:  71%|███████   | 81/114 [00:44<00:19,  1.73it/s]Testing:  72%|███████▏  | 82/114 [00:45<00:18,  1.70it/s]Testing:  73%|███████▎  | 83/114 [00:46<00:18,  1.71it/s]Testing:  74%|███████▎  | 84/114 [00:46<00:17,  1.72it/s]Testing:  75%|███████▍  | 85/114 [00:47<00:16,  1.72it/s]Testing:  75%|███████▌  | 86/114 [00:47<00:16,  1.70it/s]Testing:  76%|███████▋  | 87/114 [00:48<00:16,  1.68it/s]Testing:  77%|███████▋  | 88/114 [00:49<00:15,  1.68it/s]Testing:  78%|███████▊  | 89/114 [00:49<00:14,  1.68it/s]Testing:  79%|███████▉  | 90/114 [00:50<00:14,  1.66it/s]Testing:  80%|███████▉  | 91/114 [00:50<00:13,  1.66it/s]Testing:  81%|████████  | 92/114 [00:51<00:13,  1.66it/s]Testing:  82%|████████▏ | 93/114 [00:52<00:12,  1.63it/s]Testing:  82%|████████▏ | 94/114 [00:52<00:12,  1.63it/s]Testing:  83%|████████▎ | 95/114 [00:53<00:11,  1.63it/s]Testing:  84%|████████▍ | 96/114 [00:53<00:11,  1.63it/s]Testing:  85%|████████▌ | 97/114 [00:54<00:10,  1.61it/s]Testing:  86%|████████▌ | 98/114 [00:55<00:09,  1.63it/s]Testing:  87%|████████▋ | 99/114 [00:55<00:09,  1.62it/s]Testing:  88%|████████▊ | 100/114 [00:56<00:08,  1.61it/s]Testing:  89%|████████▊ | 101/114 [00:57<00:08,  1.60it/s]Testing:  89%|████████▉ | 102/114 [00:57<00:07,  1.60it/s]Testing:  90%|█████████ | 103/114 [00:58<00:06,  1.58it/s]Testing:  91%|█████████ | 104/114 [00:58<00:06,  1.57it/s]Testing:  92%|█████████▏| 105/114 [00:59<00:05,  1.57it/s]Testing:  93%|█████████▎| 106/114 [01:00<00:05,  1.55it/s]Testing:  94%|█████████▍| 107/114 [01:00<00:04,  1.55it/s]Testing:  95%|█████████▍| 108/114 [01:01<00:03,  1.54it/s]Testing:  96%|█████████▌| 109/114 [01:02<00:03,  1.55it/s]Testing:  96%|█████████▋| 110/114 [01:02<00:02,  1.55it/s]Testing:  97%|█████████▋| 111/114 [01:03<00:01,  1.54it/s]Testing:  98%|█████████▊| 112/114 [01:04<00:01,  1.54it/s]Testing:  99%|█████████▉| 113/114 [01:04<00:00,  1.52it/s]Testing: 100%|██████████| 114/114 [01:05<00:00,  1.57it/s]Testing: 100%|██████████| 114/114 [01:05<00:00,  1.74it/s]
+New best AUC 0.0005762481974446903
+Threshold -0.13459526002407074
+New best AUC 0.0005908176516140873
+Threshold 0.014581588153936426
+New best AUC 0.0005911196098340571
+Threshold 0.03322869417618732
+New best AUC 0.0005914215659774988
+Threshold 0.05187580019843821
+New best AUC 0.0005971210127600939
+Threshold 0.0705229062206891
+New best AUC 0.000611275273526019
+Threshold 0.08917001224294002
+New best AUC 0.0006117659552315529
+Threshold 0.10781711826519091
+New best AUC 0.0006176918746965692
+Threshold 0.1264642242874418
+New best AUC 0.0006207114415193763
+Threshold 0.1451113303096927
+New best AUC 0.0006255805100063214
+Threshold 0.1637584363319436
+New best AUC 0.0006640423491171721
+Threshold 0.18240554235419448
+New best AUC 0.0006861607387526055
+Threshold 0.20105264837644538
+New best AUC 0.0007640657892527744
+Threshold 0.21969975439869627
+New best AUC 0.0008685053454433596
+Threshold 0.23834686042094716
+New best AUC 0.0009278777550276914
+Threshold 0.25699396644319805
+New best AUC 0.0010130297585760283
+Threshold 0.27564107246544894
+New best AUC 0.0011849945816514837
+Threshold 0.29428817848769984
+New best AUC 0.0012455370726300358
+Threshold 0.3129352845099508
+New best AUC 0.0013973084673240565
+Threshold 0.3315823905322017
+New best AUC 0.0015015592950277479
+Threshold 0.35022949655445257
+New best AUC 0.0016714104036301956
+Threshold 0.3688766025767034
+New best AUC 0.0018206151883740952
+Threshold 0.38752370859895435
+New best AUC 0.002114457593585098
+Threshold 0.4061708146212052
+New best AUC 0.0022571702685304997
+Threshold 0.42481792064345614
+New best AUC 0.0024300032333151797
+Threshold 0.443465026665707
+New best AUC 0.0025161743937891275
+Threshold 0.4621121326879579
+New best AUC 0.0027951453600382706
+Threshold 0.48075923871020887
+New best AUC 0.002907322591504665
+Threshold 0.4994063447324597
+New best AUC 0.0030729085157946458
+Threshold 0.5180534507547107
+New best AUC 0.0034590366633738007
+Threshold 0.5367005567769615
+New best AUC 0.003509916592212059
+Threshold 0.5553476627992124
+evaluating on the test set
+Evaluating with test pairs
+Testing:   0%|          | 0/80 [00:00<?, ?it/s]Testing:   1%|▏         | 1/80 [00:00<00:50,  1.56it/s]Testing:   2%|▎         | 2/80 [00:01<00:40,  1.90it/s]Testing:   4%|▍         | 3/80 [00:01<00:38,  1.98it/s]Testing:   5%|▌         | 4/80 [00:02<00:37,  2.05it/s]Testing:   6%|▋         | 5/80 [00:02<00:36,  2.08it/s]Testing:   8%|▊         | 6/80 [00:03<00:36,  2.02it/s]Testing:   9%|▉         | 7/80 [00:03<00:35,  2.08it/s]Testing:  10%|█         | 8/80 [00:03<00:34,  2.11it/s]Testing:  11%|█▏        | 9/80 [00:04<00:33,  2.14it/s]Testing:  12%|█▎        | 10/80 [00:04<00:32,  2.14it/s]Testing:  14%|█▍        | 11/80 [00:05<00:32,  2.16it/s]Testing:  15%|█▌        | 12/80 [00:05<00:31,  2.14it/s]Testing:  16%|█▋        | 13/80 [00:06<00:31,  2.13it/s]Testing:  18%|█▊        | 14/80 [00:06<00:31,  2.11it/s]Testing:  19%|█▉        | 15/80 [00:07<00:30,  2.11it/s]Testing:  20%|██        | 16/80 [00:07<00:29,  2.16it/s]Testing:  21%|██▏       | 17/80 [00:08<00:29,  2.16it/s]Testing:  22%|██▎       | 18/80 [00:08<00:28,  2.14it/s]Testing:  24%|██▍       | 19/80 [00:09<00:29,  2.10it/s]Testing:  25%|██▌       | 20/80 [00:09<00:31,  1.91it/s]Testing:  26%|██▋       | 21/80 [00:10<00:29,  1.98it/s]Testing:  28%|██▊       | 22/80 [00:10<00:30,  1.90it/s]Testing:  29%|██▉       | 23/80 [00:11<00:30,  1.90it/s]Testing:  30%|███       | 24/80 [00:11<00:29,  1.90it/s]Testing:  31%|███▏      | 25/80 [00:12<00:28,  1.90it/s]Testing:  32%|███▎      | 26/80 [00:12<00:28,  1.91it/s]Testing:  34%|███▍      | 27/80 [00:13<00:27,  1.93it/s]Testing:  35%|███▌      | 28/80 [00:13<00:27,  1.90it/s]Testing:  36%|███▋      | 29/80 [00:14<00:25,  1.96it/s]Testing:  38%|███▊      | 30/80 [00:14<00:25,  1.93it/s]Testing:  39%|███▉      | 31/80 [00:15<00:25,  1.92it/s]Testing:  40%|████      | 32/80 [00:15<00:24,  1.94it/s]Testing:  41%|████▏     | 33/80 [00:16<00:24,  1.91it/s]Testing:  42%|████▎     | 34/80 [00:17<00:24,  1.90it/s]Testing:  44%|████▍     | 35/80 [00:17<00:23,  1.90it/s]Testing:  45%|████▌     | 36/80 [00:17<00:22,  2.00it/s]Testing:  46%|████▋     | 37/80 [00:18<00:22,  1.93it/s]Testing:  48%|████▊     | 38/80 [00:19<00:21,  1.93it/s]Testing:  49%|████▉     | 39/80 [00:19<00:21,  1.93it/s]Testing:  50%|█████     | 40/80 [00:20<00:21,  1.87it/s]Testing:  51%|█████▏    | 41/80 [00:20<00:21,  1.85it/s]Testing:  52%|█████▎    | 42/80 [00:21<00:20,  1.83it/s]Testing:  54%|█████▍    | 43/80 [00:21<00:19,  1.86it/s]Testing:  55%|█████▌    | 44/80 [00:22<00:19,  1.86it/s]Testing:  56%|█████▋    | 45/80 [00:22<00:18,  1.87it/s]Testing:  57%|█████▊    | 46/80 [00:23<00:18,  1.84it/s]Testing:  59%|█████▉    | 47/80 [00:23<00:18,  1.81it/s]Testing:  60%|██████    | 48/80 [00:24<00:17,  1.85it/s]Testing:  61%|██████▏   | 49/80 [00:25<00:17,  1.81it/s]Testing:  62%|██████▎   | 50/80 [00:25<00:16,  1.80it/s]Testing:  64%|██████▍   | 51/80 [00:26<00:16,  1.77it/s]Testing:  65%|██████▌   | 52/80 [00:26<00:15,  1.81it/s]Testing:  66%|██████▋   | 53/80 [00:27<00:14,  1.81it/s]Testing:  68%|██████▊   | 54/80 [00:27<00:15,  1.73it/s]Testing:  69%|██████▉   | 55/80 [00:28<00:14,  1.76it/s]Testing:  70%|███████   | 56/80 [00:29<00:14,  1.68it/s]Testing:  71%|███████▏  | 57/80 [00:29<00:13,  1.69it/s]Testing:  72%|███████▎  | 58/80 [00:30<00:13,  1.64it/s]Testing:  74%|███████▍  | 59/80 [00:31<00:13,  1.60it/s]Testing:  75%|███████▌  | 60/80 [00:31<00:12,  1.62it/s]Testing:  76%|███████▋  | 61/80 [00:32<00:11,  1.59it/s]Testing:  78%|███████▊  | 62/80 [00:32<00:11,  1.64it/s]Testing:  79%|███████▉  | 63/80 [00:33<00:10,  1.61it/s]Testing:  80%|████████  | 64/80 [00:34<00:09,  1.61it/s]Testing:  81%|████████▏ | 65/80 [00:34<00:09,  1.58it/s]Testing:  82%|████████▎ | 66/80 [00:35<00:08,  1.61it/s]Testing:  84%|████████▍ | 67/80 [00:36<00:08,  1.55it/s]Testing:  85%|████████▌ | 68/80 [00:36<00:07,  1.57it/s]Testing:  86%|████████▋ | 69/80 [00:37<00:07,  1.57it/s]Testing:  88%|████████▊ | 70/80 [00:37<00:06,  1.56it/s]Testing:  89%|████████▉ | 71/80 [00:38<00:05,  1.57it/s]Testing:  90%|█████████ | 72/80 [00:39<00:05,  1.53it/s]Testing:  91%|█████████▏| 73/80 [00:39<00:04,  1.56it/s]Testing:  92%|█████████▎| 74/80 [00:40<00:03,  1.56it/s]Testing:  94%|█████████▍| 75/80 [00:41<00:03,  1.58it/s]Testing:  95%|█████████▌| 76/80 [00:41<00:02,  1.57it/s]Testing:  96%|█████████▋| 77/80 [00:42<00:01,  1.58it/s]Testing:  98%|█████████▊| 78/80 [00:43<00:01,  1.56it/s]Testing:  99%|█████████▉| 79/80 [00:43<00:00,  1.55it/s]Testing: 100%|██████████| 80/80 [00:44<00:00,  1.67it/s]Testing: 100%|██████████| 80/80 [00:44<00:00,  1.81it/s]
+using threshold:  0.5553476627992124
+closed_attr_match  0.0942| closed_obj_match  0.2381| closed_match  0.0071| closed_seen_match  0.0| closed_unseen_match  0.0315| closed_ca  2.0| closed_seen_ca  1.0| closed_unseen_ca  1.0| closed_ub_attr_match  0.1302| closed_ub_obj_match  0.2899| closed_ub_match  0.0545| closed_ub_seen_match  0.0653| closed_ub_unseen_match  0.0175| closed_ub_ca  2.0| closed_ub_seen_ca  1.0| closed_ub_unseen_ca  1.0| biasterm  1.1874| best_unseen  0.0315| best_seen  0.0733| AUC  0.0019| hm_unseen  0.028| hm_seen  0.0425| best_hm  0.0337| attr_acc  0.1302| obj_acc  0.2899| 
+results saved to /home/samrathsingh.chhabra/tirocinio-czsl/csp/results/clip_ViT-L-14_cgqa_open.json
+done!
+Logged to logs/2026-12-13_20-25_clip_cgqa_open_ViT-L-14.log and logs/RUNLOG.md
+finished Mon Dec 14 01:00:50 AM CET 2026 with status 0

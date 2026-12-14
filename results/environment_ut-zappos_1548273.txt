@@ -1,0 +1,6 @@
+date: 2026-12-13 23:54
+host: edu01
+platform: DISI cluster (Slurm job 1548273)
+gpu: NVIDIA A30, 24576 MiB
+python: 3.10.22
+torch: 2.5.1+cu124

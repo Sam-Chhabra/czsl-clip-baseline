@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\cmd}[1]{\texttt{#1}}
+
+\title{CLIP Zero-Shot Baseline for Compositional Zero-Shot Learning:\\[2pt]
+Reproduction on MIT-States, UT-Zappos and C-GQA}
+\author{Samrath Singh Chhabra\\[2pt]
+\small Internal internship (tirocinio interno), supervisor Prof.\ Massimiliano Mancini\\
+\small University of Trento}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+CLIP ViT-L/14, used zero-shot through the CSP codebase, reproduces the CLIP numbers of
+\citet{nayak2023csp} in all six settings (three datasets, closed and open world): every
+metric is within 0.6 points of the paper. On C-GQA in the open world this holds with the
+feasibility threshold that the CSP authors list (0.4994); the threshold that maximises
+validation AUC (0.5553) lowers unseen accuracy from 4.5\% to 3.1\%. Two further findings point
+to thesis directions: CLIP gets the attribute wrong far more often than the object, and the open
+world costs most where the number of candidate pairs is largest.
+\end{abstract}
+
+\section{Task and setup}
+Compositional zero-shot learning (CZSL) assigns an image to an attribute-object pair, such as
+\emph{sliced apple}, where some test pairs never appear in training. In the \emph{closed world}
+the candidate pairs are those occurring in the dataset splits; in the \emph{open world} they
+are all attribute-object combinations.
+
+The baseline is CLIP \citep{radford2021clip} without any training: each pair becomes the prompt
+``a photo of \{attribute\} \{object\}'', and each image is assigned the pair whose text
+embedding is closest. It runs through the CSP code
+(\href{https://github.com/BatsResearch/csp}{BatsResearch/csp}, commit \cmd{7f3e368}) with its
+\cmd{clip} experiment, so splits, prompts and metrics are those of the paper.
+Table~\ref{tab:data} lists the datasets: MIT-States \citep{isola2015mitstates} and UT-Zappos
+\citep{yu2014utzappos} with the splits of \citet{purushwalkam2019tmn}, and C-GQA
+\citep{naeem2021cge}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Datasets as loaded by the CSP code. Open-world pairs are all attribute-object combinations.}
+\label{tab:data}
+\input{tab_data}
+\end{table}
+
+Metrics follow the standard protocol \citep{purushwalkam2019tmn}: a calibration bias added to
+the scores of unseen pairs is swept, giving the best seen accuracy (S), the best unseen accuracy
+(U), the best harmonic mean (HM) and the area under the seen-unseen accuracy curve (AUC), all in
+\% on the test split. In the open world, a pair is discarded when its feasibility score falls
+below a threshold \citep{mancini2021compcos}; the score compares GloVe embeddings
+\citep{pennington2014glove} of the pair's attribute and object with those seen in training. The
+CSP authors list the thresholds they used: 0.4069 (MIT-States), 0.5299 (UT-Zappos) and 0.4994
+(C-GQA). Without a given threshold, the CSP code takes the best of 50 values on the validation
+split; for MIT-States and UT-Zappos this search returns the listed values to within
+$3\times10^{-6}$, for C-GQA it returns 0.5553 (Section~\ref{sec:threshold}).
+
+\section{Results}
+Table~\ref{tab:main} compares our runs with Table~2 of \citet{nayak2023csp}, using the
+thresholds listed by the CSP authors in the open world. All 24 numbers are within 0.53 points
+of the paper; the largest difference is seen accuracy on MIT-States in the open world.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\caption{CLIP ViT-L/14 zero-shot, test split, in \%. \emph{Paper}: Table~2 of
+\citet{nayak2023csp}; \emph{ours}: this reproduction.}
+\label{tab:main}
+\input{tab_main}
+\end{table}
+
+CLIP recognizes objects much better than attributes (Table~\ref{tab:attrobj}): attribute
+accuracy is 12--33\%, object accuracy 29--61\%. Both refer to the top-ranked pair without
+calibration; the paper does not report them.
+
+\begin{table}[ht]
+\centering\small
+\caption{Accuracy (\%) of the attribute and of the object of the top-ranked pair, CLIP
+ViT-L/14, test split.}
+\label{tab:attrobj}
+\input{tab_attrobj}
+\end{table}
+
+\paragraph{Smaller model.} With ViT-B/32 instead of ViT-L/14 (Table~\ref{tab:b32}, closed world,
+not in the paper), the AUC drops by a factor of 1.3 (C-GQA) to 2.1 (UT-Zappos).
+
+\begin{table}[ht]
+\centering\small
+\caption{CLIP ViT-B/32 zero-shot in the closed world, test split, in \%, with the AUC of
+ViT-L/14 for comparison.}
+\label{tab:b32}
+\input{tab_b32}
+\end{table}
+
+\paragraph{Feasibility threshold on C-GQA.}\label{sec:threshold} The threshold that maximises
+validation AUC for CLIP on C-GQA (0.5553) is not the one the CSP authors list (0.4994), and it does
+worse on the test split (Table~\ref{tab:cgqath}): unseen accuracy drops from 4.55\% to 3.15\% and
+AUC from 0.25 to 0.19. The listed threshold reproduces the paper.
+
+\begin{table}[ht]
+\centering\small
+\caption{CLIP ViT-L/14 on C-GQA in the open world with two feasibility thresholds, in \%.
+Val.\ AUC is measured on the validation split, the other columns on the test split.}
+\label{tab:cgqath}
+\input{tab_cgqa_th}
+\end{table}
+
+\section{Observations}
+\begin{itemize}
+\item \textbf{The reproduction holds.} With the paper's code, data, prompts, protocol and
+thresholds, all 24 numbers agree with the paper to within 0.53 points.
+\item \textbf{On C-GQA, the threshold chosen on validation does not transfer to test.} The
+search prefers 0.5553 (validation AUC 0.35 against 0.29), which discards more candidate pairs
+and lowers test AUC from 0.25 to 0.19. Open-world results on large vocabularies are therefore
+sensitive to how the feasibility threshold is chosen.
+\item \textbf{The open world hurts most where the candidates multiply most.} AUC keeps 45\% of its
+closed-world value on UT-Zappos (192 candidate pairs), 28\% on MIT-States (28,175) and 18\% on
+C-GQA (278,362).
+\item \textbf{Attributes are the weak point.} In the closed world, object accuracy is 1.5--2.8
+times attribute accuracy: CLIP gets the attribute wrong far more often than the object.
+\end{itemize}
+
+\section{Reproducibility}
+The code is the CSP repository at commit \cmd{7f3e368} with small patches, none of which changes
+how results are computed:
+\begin{itemize}
+\item \cmd{evaluate.py} saves the CLIP baseline's results as JSON (the original only prints them),
+lets the device be chosen, and no longer fails when a dataset has fewer prompts than the text
+batch size;
+\item \cmd{datasets/feasibility.py} computes the feasibility scores in vectorised form; on
+MIT-States and UT-Zappos the output is bit-identical to the original loop (maximum absolute
+difference 0.0), while on C-GQA the original loop is too slow to compare;
+\item the download script fetches one dataset at a time with retries; the cluster's download
+tools reject the certificate of the UT-Zappos server, so a fallback downloader fetches it with
+Python's up-to-date certificate store, still verifying it.
+\end{itemize}
+All runs used the DISI cluster (partition \cmd{edu-thesis}), PyTorch 2.5.1 with CUDA 12.4,
+Python 3.10.22 and the official OpenAI CLIP weights in half precision, as in the original code.
+MIT-States, UT-Zappos and C-GQA closed world ran on an NVIDIA A30 (24\,GB), C-GQA open world on an
+NVIDIA L40S (46\,GB). Wall times were 39\,min for the setup (environment, weights, datasets,
+GloVe, feasibility scores), 1\,h\,01\,min for MIT-States (closed, open and ViT-B/32), 21\,min for
+UT-Zappos (download included), 7\,min for C-GQA closed world, and 4\,h\,37\,min for C-GQA open
+world, with 200\,GB of RAM requested: its threshold search scores 7,280 validation images against
+278,362 pairs fifty times. The C-GQA run at the listed threshold took 13\,min. On this cluster, jobs are accepted only with an explicit account, QoS
+and GPU request (\cmd{-A massimiliano.mancini.tesi -{}-qos=gputhesis -N 1 -n 1 -{}-gres=gpu:1}).
+Every command and its numbers are logged in \cmd{logs/RUNLOG.md}, with one JSON file per run in
+\cmd{results/}.
+
+\section{Next steps}
+\begin{enumerate}
+\item Choose the thesis scenario together. Two candidates follow from these results:
+  \begin{itemize}
+  \item \emph{Open world on large vocabularies.} The GloVe feasibility filter is the weak link on
+  C-GQA, where open-world AUC keeps 18\% of its closed-world value and the threshold chosen on
+  validation does not transfer to test. FLM \citep{kim2025flm} already
+  estimates feasibility with a language model, so a new method would be measured against it.
+  \item \emph{Compositions beyond still images.} The CZSL part of the ICCV 2023 tutorial
+  \citep{mancini2023tutorial} lists video (actions with adverbs) and 3D data among its application opportunities;
+  the CLIP baseline set up here is the natural starting point.
+  \end{itemize}
+\item Optionally, train CSP's soft prompts on the same setup, as the learned baseline the thesis
+would build on; the paper reports closed-world AUC of 19.4 (MIT-States), 33.0 (UT-Zappos) and
+6.2 (C-GQA).
+\end{enumerate}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

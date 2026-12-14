@@ -1,0 +1,6 @@
+date: 2026-12-14 03:05
+host: edu02
+platform: DISI cluster (Slurm job 1548394)
+gpu: NVIDIA L40S, 46068 MiB
+python: 3.10.22
+torch: 2.5.1+cu124

@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{MIT-States} & \multicolumn{4}{c}{UT-Zappos} & \multicolumn{4}{c}{C-GQA} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+ & S & U & HM & AUC & S & U & HM & AUC & S & U & HM & AUC \\
+\midrule
+\multicolumn{13}{l}{\emph{Closed world}} \\
+\quad CLIP, paper & 30.2 & 46.0 & 26.1 & 11.0 & 15.8 & 49.1 & 15.6 & 5.0 & 7.5 & 25.0 & 8.6 & 1.4 \\
+\quad CLIP, ours & 30.5 & 46.1 & 26.2 & 11.1 & 15.6 & 49.1 & 15.5 & 4.9 & 7.4 & 25.3 & 8.7 & 1.4 \\
+\addlinespace
+\multicolumn{13}{l}{\emph{Open world}} \\
+\quad CLIP, paper & 30.1 & 14.3 & 12.8 & 3.0 & 15.7 & 20.6 & 11.2 & 2.2 & 7.5 & 4.6 & 4.0 & 0.27 \\
+\quad CLIP, ours & 30.6 & 14.6 & 13.1 & 3.1 & 15.6 & 20.8 & 11.3 & 2.2 & 7.3 & 4.5 & 4.0 & 0.25 \\
+\bottomrule
+\end{tabular}

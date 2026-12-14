@@ -1,0 +1,7 @@
+gpu test job 1548093 on edu01, Sun Dec 13 06:55:26 PM CET 2026
+GPU 0: NVIDIA A30 (UUID: GPU-71c4a1ef-bf77-1454-7930-e23665698269)
+GPU: 0
+torch 2.5.1+cu124 | CUDA build 12.4 | GPU usable: True
+GPU: NVIDIA A30
+CLIP ViT-L/14 runs on the GPU, text vector size 768
+TEST PASSED

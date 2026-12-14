@@ -1,0 +1,34 @@
+>>> python -u datasets/feasibility.py --dataset ut-zappos --check
+/home/samrathsingh.chhabra/tirocinio-czsl/csp/datasets/composition_dataset.py:144: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  data = torch.load(self.root + '/metadata_{}.t7'.format(self.split))
+# train pairs: 83 | # val pairs: 30 | # test pairs: 36
+# train images: 22998 | # val images: 3214 | # test images: 2914
+computing the obj embeddings
+Glove Embeddings loaded, total embeddings: torch.Size([12, 300])
+computing the attr embeddings
+Glove Embeddings loaded, total embeddings: torch.Size([16, 300])
+computing the feasibility score (vectorised)
+feasibility computed in 38.3s
+computing the obj embeddings
+Glove Embeddings loaded, total embeddings: torch.Size([12, 300])
+computing the attr embeddings
+Glove Embeddings loaded, total embeddings: torch.Size([16, 300])
+computing the feasibilty score
+Attribute Canvas
+Attribute Cotton
+Attribute Faux.Fur
+Attribute Faux.Leather
+Attribute Full.grain.leather
+Attribute Hair.Calf
+Attribute Leather
+Attribute Nubuck
+Attribute Nylon
+Attribute Patent.Leather
+Attribute Rubber
+Attribute Satin
+Attribute Sheepskin
+Attribute Suede
+Attribute Synthetic
+Attribute Wool
+CHECK fast == original: True | max abs diff: 0.0
+done!
